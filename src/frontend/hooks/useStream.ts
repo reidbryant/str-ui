@@ -72,7 +72,7 @@ export function useStream({ apiUrl, threadId, onError }: UseStreamOptions) {
               const event: StreamEvent = JSON.parse(trimmed)
 
               if (event.type === 'token') {
-                streamingContent += event.content as string
+                streamingContent += event.content as unknown as string
                 setMessages(prev =>
                   prev.map(m =>
                     m.id === streamingMessageId
