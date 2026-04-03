@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* Streaming token animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  @apply ml-0.5 text-brand-500;
+}
+
+/* Markdown styling */
+.prose-str h1, .prose-str h2, .prose-str h3 {
+  @apply font-bold text-slate-800 mt-4 mb-2;
+}
+.prose-str h1 { @apply text-xl; }
+.prose-str h2 { @apply text-lg; }
+.prose-str h3 { @apply text-base; }
+.prose-str p { @apply mb-3 leading-relaxed; }
+.prose-str ul, .prose-str ol { @apply ml-5 mb-3; }
+.prose-str ul { @apply list-disc; }
+.prose-str ol { @apply list-decimal; }
+.prose-str li { @apply mb-1; }
+.prose-str table { @apply w-full border-collapse mb-4 text-sm; }
+.prose-str th { @apply bg-slate-100 px-3 py-2 text-left font-semibold border border-slate-200; }
+.prose-str td { @apply px-3 py-2 border border-slate-200; }
+.prose-str code { @apply bg-slate-100 px-1.5 py-0.5 rounded text-sm font-mono text-slate-700; }
+.prose-str pre { @apply bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto mb-4; }
+.prose-str pre code { @apply bg-transparent p-0 text-slate-100; }
+.prose-str blockquote { @apply border-l-4 border-brand-500 pl-4 italic text-slate-600 mb-3; }
+.prose-str strong { @apply font-semibold; }
+.prose-str hr { @apply border-slate-200 my-4; }
